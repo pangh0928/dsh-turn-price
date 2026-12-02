@@ -18,7 +18,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 /** 插件名（诊断用）。 */
-export const name = 'dsh-turn-cost'
+export const name = 'dsh-turn-price'
 
 /** 只依赖投影服务。 */
 export const inject = ['sessionProjections']
@@ -185,7 +185,7 @@ function loadConfig() {
     peakWindows = config.peakWindows
     customModels = indexModels(config.models)
   } catch (error) {
-    if (error && error.code !== 'ENOENT') console.warn('[dsh-turn-cost] 价目文件不可用，改用内置默认值：', error)
+    if (error && error.code !== 'ENOENT') console.warn('[dsh-turn-price] 价目文件不可用，改用内置默认值：', error)
   }
 }
 
@@ -278,11 +278,11 @@ async function listCatalog(ctx) {
             })
           }
         } catch (error) {
-          console.warn(`[dsh-turn-cost] 读取 ${provider.id} 的模型目录失败：`, error)
+          console.warn(`[dsh-turn-price] 读取 ${provider.id} 的模型目录失败：`, error)
         }
       }
     } catch (error) {
-      console.warn('[dsh-turn-cost] 读取 provider 列表失败：', error)
+      console.warn('[dsh-turn-price] 读取 provider 列表失败：', error)
     }
   }
   catalogCache = { at: Date.now(), entries }
@@ -630,10 +630,10 @@ export function apply(ctx) {
       const handle = await pending.catch(() => undefined)
       await handle?.dispose()
     }
-  }, 'dsh-turn-cost: projection unit')
+  }, 'dsh-turn-price: projection unit')
   // 只有 Web 宿主才有 HTTP 服务；CLI 宿主下设置页不存在，不注册路由。
   const web = typeof ctx.get === 'function' ? ctx.get('webServer') : undefined
   if (web) {
-    ctx.effect(() => web.register({ kind: 'exact', path: '/api/turn-cost/prices', handler: createPricesHandler(ctx) }), 'dsh-turn-cost: prices route')
+    ctx.effect(() => web.register({ kind: 'exact', path: '/api/turn-cost/prices', handler: createPricesHandler(ctx) }), 'dsh-turn-price: prices route')
   }
 }

@@ -100,7 +100,7 @@ const fail = (message) => {
   process.exit(1)
 }
 
-if (!loaded || loaded.id !== 'dsh-turn-cost') fail('bundle id')
+if (!loaded || loaded.id !== 'dsh-turn-price') fail('bundle id')
 const plugin = loaded.factory(factoryRequire)
 if (!plugin || !Array.isArray(plugin.inject) || plugin.inject[0] !== 'slots') fail('plugin export shape')
 
@@ -131,7 +131,7 @@ plugin.apply(ctx)
 // ── Turn line ─────────────────────────────────────────────────────────────
 const rowRegistration = registrations['conversation.chat.turnTail']
 if (!rowRegistration) fail('turnTail registration missing')
-if (rowRegistration.spec.id !== 'dsh-turn-cost') fail('slot id')
+if (rowRegistration.spec.id !== 'dsh-turn-price') fail('slot id')
 if (rowRegistration.spec.order !== 100) fail('slot order should sit last, near the action row')
 if (!injected.includes('inject:conversation.chat.turnTail')) fail('slot injection')
 if (!injected.includes('on:locale/change')) fail('locale subscription')
@@ -178,7 +178,7 @@ const cells = (node) => (Array.isArray(node.props.children) ? node.props.childre
 const older = renderOnce(Row, { turn: { turn: 1 }, useProjection: () => view })
 const olderLine = texts(older).join('').replace(/\s+/g, '')
 console.log('turn 1 (not newest):', olderLine)
-if (older.type !== 'div' || older.props.className !== 'dsh-turn-cost') fail('row should be a single plain line')
+if (older.type !== 'div' || older.props.className !== 'dsh-turn-price') fail('row should be a single plain line')
 if (!olderLine.includes('\u672c\u8f6e\u00a50.24')) fail('sub-cent amounts round to cents: ' + olderLine)
 if (olderLine.includes('\u672c\u6b21\u5bf9\u8bdd')) fail('older turn must not repeat the running total')
 console.log('older aria:', older.props['aria-label'])
@@ -228,7 +228,7 @@ if (!texts(thousands).join('').includes('\u00a512,345.68')) fail('thousands sepa
 // ── Settings section ──────────────────────────────────────────────────────
 const sectionRegistration = registrations['settings.section']
 if (!sectionRegistration) fail('settings.section registration missing')
-if (sectionRegistration.spec.id !== 'dsh-turn-cost') fail('settings section id')
+if (sectionRegistration.spec.id !== 'dsh-turn-price') fail('settings section id')
 if (sectionRegistration.spec.order !== 31) fail('settings section should sit right after usage-billing')
 if (typeof sectionRegistration.spec.label !== 'function') fail('settings label must be a thunk so it follows the locale')
 if (sectionRegistration.spec.label() !== '\u8ba1\u4ef7\u8bbe\u7f6e') fail('settings label (zh): ' + sectionRegistration.spec.label())

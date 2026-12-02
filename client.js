@@ -1,5 +1,5 @@
 /**
- * dsh-turn-cost — browser half.
+ * dsh-turn-price — browser half.
  *
  * One quiet line under every finished Turn: what this Turn cost in CNY, and —
  * on the newest Turn — what the whole conversation has cost so far. Amounts
@@ -14,7 +14,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-turn-cost',
+  id: 'dsh-turn-price',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -248,7 +248,7 @@ window.__ModuleLoader__.load({
         aria += text('ariaUnpriced')
       }
 
-      return h('div', { className: 'dsh-turn-cost', role: 'group', 'aria-label': aria, style: ROW_STYLE }, cells)
+      return h('div', { className: 'dsh-turn-price', role: 'group', 'aria-label': aria, style: ROW_STYLE }, cells)
     }
 
     // ── Settings page: prices and peak windows ──────────────────────────────
@@ -889,7 +889,7 @@ window.__ModuleLoader__.load({
     /** Package-tagged logging that survives a page without the `console` symbol. */
     function report(label, error) {
       if (typeof console !== 'undefined' && typeof console.error === 'function') {
-        console.error('dsh-turn-cost: ' + label, error)
+        console.error('dsh-turn-price: ' + label, error)
       }
     }
 
@@ -912,7 +912,7 @@ window.__ModuleLoader__.load({
             ctx.slots.register(
               {
                 name: 'conversation.chat.turnTail',
-                id: 'dsh-turn-cost',
+                id: 'dsh-turn-price',
                 order: 100
               },
               TurnCostRow
@@ -925,7 +925,7 @@ window.__ModuleLoader__.load({
             ctx.slots.register(
               {
                 name: 'settings.section',
-                id: 'dsh-turn-cost',
+                id: 'dsh-turn-price',
                 order: 31,
                 label: () => text('nav')
               },

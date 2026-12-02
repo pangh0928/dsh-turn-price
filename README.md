@@ -1,4 +1,4 @@
-# dsh-turn-cost
+# dsh-turn-price
 
 每轮对话结束后，在动作行上方显示这一轮花了多少，以及这次对话到现在一共花了多少（人民币）。
 
@@ -108,6 +108,14 @@ POST /api/turn-cost/prices
 ```
 
 ## 安装
+
+推荐在 DSH 桌面端的 **Plugins → Plugin Market** 搜索「本轮花费」安装。也可以直接装这个仓库：
+
+```bash
+dsh plugin --profile web add github:pangh0928/dsh-turn-price
+```
+
+本地开发时：
 
 ```text
 plugin_manager action=install_bundle target=<本目录的绝对路径>
