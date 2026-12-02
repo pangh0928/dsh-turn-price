@@ -120,12 +120,12 @@ plugin_manager action=install_bundle target=<本目录的绝对路径>
 ```text
 node --check index.js
 node --check client.js
-node probe-test2.js          # 计价：峰谷、模型别名、重试替换
-node probe-host-test.js      # 价目路由：默认值、持久化、校验、自定义费率、目录、405
-node probe-client-test.js    # 一行金额渲染 + 设置页，使用 stub 的 React 与 ctx
+node test/pricing.test.js      # 计价：峰谷、模型别名、重试替换
+node test/host-route.test.js   # 价目路由：默认值、持久化、校验、自定义费率、目录、405
+node test/client.test.js       # 一行金额渲染 + 设置页，使用 stub 的 React 与 ctx
 ```
 
-三个 probe 脚本在插件目录之外的工作区根目录。
+只需要 Node 18+，不需要 DSH 运行时，也不需要网络。
 
 ## 已知限制
 
