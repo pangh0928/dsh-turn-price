@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Turn cost",
+    "description": "Shows each finished Turn's cost and the running conversation total in CNY, with peak/off-peak bands and custom per-model rates.",
+    "detail": "docs/DETAIL.md"
+  }
+}
