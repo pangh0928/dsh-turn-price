@@ -109,10 +109,10 @@ POST /api/turn-cost/prices
 
 ## 安装
 
-推荐在 DSH 桌面端的 **Plugins → Plugin Market** 搜索「本轮花费」安装。也可以直接装这个仓库：
+推荐在 DSH 桌面端的 **Plugins → Plugin Market** 搜索「本轮花费」安装。也可以从 npm 安装（包名 `cost-per-turn`；需要指定 profile 时加 `--profile <名字>`，桌面端为 `desktop`）：
 
 ```bash
-dsh plugin --profile web add github:pangh0928/dsh-turn-price
+dsh plugin add cost-per-turn
 ```
 
 本地开发时：
