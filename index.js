@@ -18,7 +18,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 /** 插件名（诊断用）。 */
-export const name = 'dsh-turn-price'
+export const name = 'cost-per-turn'
 
 /** 只依赖投影服务。 */
 export const inject = ['sessionProjections']

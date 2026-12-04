@@ -1,3 +1,3 @@
 - insert:
     - id: dsh-turn-price
-      name: 'dsh-turn-price'
+      name: 'cost-per-turn'
